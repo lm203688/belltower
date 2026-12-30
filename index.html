@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Bell Tower - a calm tower-visibility grid puzzle for iPhone and iPad. Set each tower window to its height, read the edge clues from all four sides, and close ninety flights across six chapters plus a fresh daily peal. Offline, premium, no ads, no in-app purchases.">
+<title>The Bell Tower - A Tower Visibility Puzzle</title>
+<style>
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Gallery Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#141019; --bg2:#241b32; --panel:rgba(34,27,46,.92); --panel2:rgba(45,36,60,.86); --line:rgba(91,72,112,.95);
+    --gold:#f1c26a; --gold-hi:#ffe2a6; --brass:#c68a45; --ivory:#f6ead6; --mint:#9bd0cf; --ember:#d79a62; --text:#f6ead6; --muted:#aaa1ba; --dim:#766d88; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Gallery Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(760px 520px at 84% 0%, rgba(155,208,207,.13), transparent 64%),
+    radial-gradient(680px 520px at 4% 26%, rgba(241,194,106,.12), transparent 66%),
+    radial-gradient(880px 620px at 50% 96%, rgba(90,72,112,.26), transparent 68%),
+    linear-gradient(180deg, #110d18 0%, #241b32 52%, #110d18 100%); }
+  .bench { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.42; background-image:
+    repeating-linear-gradient(180deg, rgba(155,208,207,.05) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(241,194,106,.045) 0 1px, transparent 1px 64px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(17,13,24,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Gallery Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(241,194,106,.24); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--mint); font-weight:400; font-family:"Gallery Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Gallery Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; padding:70px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--brass); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.6vw,108px); line-height:.86; letter-spacing:.005em; font-weight:900; color:var(--ivory); text-shadow:0 0 36px rgba(241,194,106,.20); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.06em; color:var(--ember); }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:600px; color:#e7dfed; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(34,27,46,.82); padding:5px 12px; font-family:"Gallery Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f4ebdc; }
+  .chips li.c { border-color:rgba(241,194,106,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(198,138,69,.78); color:#f0bd86; } .chips li.a { border-color:rgba(155,208,207,.62); color:var(--mint); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Gallery Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#23182f; border-color:var(--gold); box-shadow:0 0 26px rgba(241,194,106,.20); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(241,194,106,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Gallery Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -6%; background:radial-gradient(circle, rgba(155,208,207,.18), rgba(241,194,106,.12) 56%, transparent 72%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:16px; border:1px solid rgba(241,194,106,.58); box-shadow:0 0 0 1px rgba(155,208,207,.24), 0 22px 54px rgba(0,0,0,.66); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(155,208,207,.66); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:var(--ivory); }
+  .section-head p { margin:0; color:var(--muted); max-width:840px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#e7dfed; font-size:15px; }
+  .loop .num { font-family:"Gallery Mono",monospace; display:inline-block; padding:2px 7px; color:#23182f; background:var(--mint); font-size:13px; margin-bottom:10px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:var(--ivory); }
+  .copy p { color:#e7dfed; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#e7dfed; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(241,194,106,.58); background:linear-gradient(180deg, rgba(45,36,60,.96), rgba(17,13,24,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(241,194,106,.10); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(17,13,24,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Gallery Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .chapter b { display:block; color:var(--ivory); font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--mint); } .chapter.c3 { border-top:2px solid #d79a62; }
+  .chapter.c4 { border-top:2px solid #c68a45; } .chapter.c5 { border-top:2px solid #a58fc9; } .chapter.c6 { border-top:2px solid #ffe2a6; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(34,27,46,.78); }
+  .stat b { display:block; font-family:"Gallery Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Gallery Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(34,27,46,.82); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(241,194,106,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Gallery Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#e7dfed; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--mint); } .modes .panel:nth-child(3)::before { background:var(--ember); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:680px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f4ebdc; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="bench"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Bell Tower icon"><span>THE BELL TOWER<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily peal</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 08</div>
+    <h1 class="title">THE BELL<span>TOWER</span></h1>
+    <div class="alert-line"><i></i>NINETY FLIGHTS - ONE SIGHT LINE - SIX CHAPTERS</div>
+    <p class="lede">A quiet belfry full of tower windows, each with a height from 1 to the board size. Every row and column holds each height exactly once. A clue on each edge tells you how many towers you can see from that side. Tap a window to raise it, read the four sight lines, and close the flight when every line agrees.</p>
+    <ul class="chips"><li class="c">90 flights</li><li class="r">6 chapters</li><li class="a">8 belfry notes</li><li>365 daily peals</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the flights</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Flight 1 fresh: a four by four grid of ivory tower windows, three pre-lit panes and edge clues on all four sides">
+    <img class="shift" src="web/shots/shot-04.jpg" alt="Flight 5 solved with a CLEAR PEAL overlay after twenty-nine taps at par">
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Read the sight lines. Set the windows. Close the peal.</h2><p>Every flight is a small grid of stone-framed windows. Every row and column is a permutation of 1 to N, and four rings of clues around the grid say how many rooftops are visible looking inward from that side. A taller tower hides every shorter tower behind it. No move is random and no flight is timed.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read a clue inward</h3><p>A clue of 1 means the tallest tower sits at that edge. A clue equal to the board size means the towers climb in order. Read each row from both ends and note which heights are already fixed by the pre-lit panes.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap a window to raise it</h3><p>Tap an open window to cycle its height: 1, 2, 3, then blank again. Pre-lit windows are fixed and never turn. Every row and column must hold each height once, so duplicates glow red on the board while you work.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Close every line at once</h3><p>When every row and column is a valid set and all four edge clues match, the flight closes. Each tap costs one turn: finish at par for CLEAR PEAL, within four extra taps for STEADY PEAL, or anywhere inside the budget for LATE PEAL. Run out and the board reads PEAL SPENT; tap UNDO or RESTART.</p></div>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign flights</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Belfry notes</span></div><div class="stat"><b>365</b><span>Daily peals</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a four-by-four lower belfry to a six-by-six crown spire.</h2><p>Each chapter holds fifteen flights. Early chapters teach the sight lines on four-by-four boards with generous pre-lit windows. Later chapters raise the grid to five and six, remove most pre-lit panes, and ask you to hold longer row and column chains in mind.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 FLIGHTS / 4x4 / 4 GIVENS</span><b>The Lower Belfry</b><small>A short row. A clear sight line.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 FLIGHTS / 4x4 / 2 GIVENS</span><b>The Clock Stair</b><small>Four lines. A pair of lit panes.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 FLIGHTS / 5x5 / 4 GIVENS</span><b>The Rope Room</b><small>Five lines. Read from both sides.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 FLIGHTS / 5x5 / 2 GIVENS</span><b>The Bell Loft</b><small>Five and six. A longer climb.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 FLIGHTS / 6x6 / 6 GIVENS</span><b>The High Gallery</b><small>Six lines. Every sight counts.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 FLIGHTS / 6x6 / 3 GIVENS</span><b>The Crown Spire</b><small>The last stair before the peal.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A tower grid that fits in one hand.</h2><p>Midnight plum, ivory windows and warm bell bronze. Every screen is drawn live at device resolution: pre-lit windows are bronze with a gold rivet, open windows are ivory with a small height meter, edge clues sit in round brass housings on all four sides, and duplicates outline in red while you work. Shape, number and position carry the meaning, so nothing depends on colour alone.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Bell Tower title screen with a brass medallion showing a four by four flight"><figcaption>The Bell Tower / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Flight 1 fresh on the four by four lower belfry board"><figcaption>Flight 1 / fresh</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Flight 5 partway through with several windows set"><figcaption>Flight 5 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Flight 5 closed with a CLEAR PEAL overlay"><figcaption>Clear peal / par in one</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter II flight 17 with four lines and two lit panes"><figcaption>Chapter II / The Clock Stair</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter III flight 32 on a five by five board"><figcaption>Chapter III / The Rope Room</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final flight 90 on a six by six board"><figcaption>Flight 90 / The Crown Spire</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="The Tower Ledger with chapter selection"><figcaption>The Ledger / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="How to Play manual with five rules and a legend"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Belfry Notes showing filed tower notes"><figcaption>Belfry Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="Belfry note detail for The Quiet Belfry"><figcaption>Note file / The Quiet Belfry</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily peal for 30 December"><figcaption>Daily peal / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily peal</div>
+    <h3>One fresh flight every day.</h3>
+    <p>Each calendar date selects its own tower grid, pre-lit windows and unique solution from a fixed seed, so every player gets the same board on the same day. The 365 dates cover the whole year. There is no streak to lose and no timer to beat.</p>
+    <ul><li><b>Belfry Notes:</b> eight original tower notes, each with a name, a rule and a short field note. Clearing each chapter's first flight files six notes, and flights 7 and 14 in the first chapter file the last two.</li><li><b>CLEAR PEAL, STEADY PEAL or LATE PEAL:</b> match par for the clean mark, finish within four extra taps for steady, or close the flight inside its budget. Every flight can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Window taps, soft bells and clean-peal chimes are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily peal screen for 30 December"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per flight</h3><p>Every campaign flight and every daily peal was built with a stored answer and then checked by an independent exhaustive search. A board enters the game only when exactly one tower layout matches every row, column and edge clue, and par is exactly the sum of the empty windows' final heights.</p><small>No guessing, no second answer, no dead-end flights.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every flight gives two spare turns per board side beyond par. If the counter runs out, UNDO lifts the last tap and RESTART returns every open window to blank. Nothing is lost and no flight is ever locked out.</p><small>All 90 campaign flights and 365 daily peals are verified by independent exhaustive search.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 campaign flights, 365 daily peals and eight belfry notes are on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All chapters, towers, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The belfry is quiet. Read the first sight line.</h2><p>No real tower, bell frame or campanology method appears in The Bell Tower. Just ninety fictional flights, four sides of clues and eight short notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Bell Tower / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

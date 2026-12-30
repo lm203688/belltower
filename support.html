@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Bell Tower</title>
+<style>
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Gallery Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Gallery Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#141019; --panel:rgba(34,27,46,.92); --line:rgba(91,72,112,.95); --gold:#f1c26a; --gold-hi:#ffe2a6; --brass:#c68a45; --ivory:#f6ead6; --mint:#9bd0cf; --ember:#d79a62; --text:#f6ead6; --muted:#aaa1ba; --dim:#766d88; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(155,208,207,.13), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(241,194,106,.10), transparent 65%), linear-gradient(180deg,#110d18,#241b32 55%,#110d18); color:var(--text); font-family:"Gallery Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(17,13,24,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Gallery Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--mint); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mint); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:var(--ivory); }
+  .lede { font-size:18px; color:#e7dfed; margin:0 0 24px; }
+  .contact { border:1px solid rgba(241,194,106,.6); background:linear-gradient(135deg, rgba(241,194,106,.11), rgba(34,27,46,.88)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Gallery Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Gallery Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:var(--ivory); padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#e7dfed; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#e7dfed; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f4ebdc; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Bell Tower icon"><span>THE BELL TOWER<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Read the sight lines. Set the windows. Close the peal.</h1>
+  <p class="lede">The Bell Tower is a solo offline tower-visibility puzzle. If a flight looks stuck or a tap does not set the window the way you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the flight number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I play a flight?</h2>
+    <p>Each flight is a grid of tower windows. Every row and every column must contain each height from 1 to the board size exactly once. A number on each edge tells you how many towers you can see looking inward from that side: a taller tower hides every shorter tower behind it. When every row and column is valid and all four edge clues agree, the flight is solved.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>How do I set a window height?</h2>
+    <p>Tap an open window to cycle its height: 1, 2, 3 and so on up to the board size, then blank again. Each tap costs one turn. Some windows are pre-lit and marked with a gold rivet; those are fixed at their starting height and never turn. If the same height appears twice in a row or column, both windows outline in red until one is changed.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>What are turns, par and the peal budget?</h2>
+    <p>Each tap on an open window costs one turn. Par is the sum of the final heights of the empty windows: if no mistake is made, every empty window starts blank and reaches its answer in exactly its height in taps. Every flight gives two spare turns per board side beyond par, so the budget is par plus twice the board size. The top bar shows TURNS used out of the budget and PAR. If the counter reaches the budget before the flight closes, the board reads PEAL SPENT; tap UNDO to lift the last turn or RESTART to return every open window to blank. Neither costs anything.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What is the difference between CLEAR PEAL, STEADY PEAL and LATE PEAL?</h2>
+    <p>Closing the flight in exactly par turns earns CLEAR PEAL. Closing within four extra taps over par earns STEADY PEAL. Closing anywhere else inside the budget earns LATE PEAL. You can replay any flight from its cleared view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>How many flights, chapters and belfry notes are there?</h2>
+    <p>There are 90 campaign flights across six chapters of fifteen: <b>The Lower Belfry</b> (4x4, 4 pre-lit), <b>The Clock Stair</b> (4x4, 2 pre-lit), <b>The Rope Room</b> (5x5, 4 pre-lit), <b>The Bell Loft</b> (5x5, 2 pre-lit), <b>The High Gallery</b> (6x6, 6 pre-lit) and <b>The Crown Spire</b> (6x6, 3 pre-lit). The eight belfry notes are <b>The First Window</b>, <b>The Sight Line</b>, <b>The High Window</b>, <b>The Low Door</b>, <b>The Turn of Rope</b>, <b>The Quiet Belfry</b>, <b>The Evening Ring</b> and <b>The Crown Peal</b>.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does the Belfry Notes screen do?</h2>
+    <p>Clearing the first flight of each chapter files that chapter's note. Flights 7 and 14 in the first chapter file The Turn of Rope and The Evening Ring, so the full set of eight is reachable inside the campaign. A note file records the tower name, the rule and a short field note. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>What is the Daily Peal?</h2>
+    <p>One seeded flight for each calendar date, the same for every player. The 365 dates of the year each have their own board and unique solution. It uses the same rules as the campaign. Closing it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>Are these real bell towers or real campanology rules?</h2>
+    <p>No. Every chapter, flight, window, note and rule in The Bell Tower is original puzzle fiction written for the game. The flights are made-up grid puzzles, not diagrams of a real tower or bell frame, and nothing in the game is advice about bell ringing, architecture, structural engineering or safety. No real bell tower, company, person, event or document is referenced.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Bell Tower is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Accessibility and readability</h2>
+    <p>Every window state is readable without colour alone: open windows are ivory with a small height meter, pre-lit windows are bronze with a gold rivet and corner pin, every window shows its height as a large numeral, edge clues sit in round brass housings with inward arrows, and duplicates outline in red. Numbers and positions carry the grid logic, so colour is never the only cue. Sound is optional. The layout reflows for tall phones and tablets.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>I think a flight cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign flight and every daily peal was built with a stored answer and is independently checked by an exhaustive search; a board enters the game only when exactly one tower layout matches every row, column and edge clue. Before each build the rule engine is re-checked by more than 20,000 automated rule assertions, the interface passes more than 6,000 automated UI checks, and the full 90-flight campaign is solved end-to-end in the automated UI test. If a flight looks impossible, first tap RESTART to open its original board, then work from the tallest clue and the most filled row or column. If it still fails, email the flight number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Bell Tower / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
