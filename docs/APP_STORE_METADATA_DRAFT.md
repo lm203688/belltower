@@ -4,15 +4,16 @@
 
 - App name (30 chars): Compile Errors: The Bell Tower
 - Subtitle (30 chars): Tower Visibility Logic Puzzles
+- App Apple ID: 6853932701
 - Bundle ID: com.lixing.compileerrorsthebelltower
 - SKU: belltower-ios-001
 - Version: 1.0
 - Primary category: Games / Puzzle
-- Secondary category: Games / Strategy
+- Secondary category: Games / Board
 - Age rating: 4+
 - Price: USD 3.99
-- Supply: all App Store territories except China mainland
-- Copyright: 2026 Compile Errors
+- Supply: 174 of 175 territories, excluding China mainland
+- Copyright: 2026 Xing Li
 
 ## Promotional text (170 chars)
 
@@ -65,4 +66,7 @@ The app is fully offline with no account or login. To reach every feature: on th
 ## Build
 
 - Godot 4.8, Xcode 27 / iOS 27 SDK archive, iOS 16.0 minimum, portrait only.
-- GitHub workflow: lm203688/followdeck-ios .github/workflows/belltower-ios-archive.yml (planned).
+- Build 1: b5f626b5-202a-484a-b8dc-7695b3409dff (VALID, iOS 16.0 minimum, no non-exempt encryption).
+- GitHub workflow: lm203688/followdeck-ios .github/workflows/belltower-ios-archive.yml (run 52660654406 succeeded).
+- Review submission: 8076f312-67d9-40ed-a91b-34c880a51c1c, WAITING_FOR_REVIEW since 2026-12-30T02:31:10Z.
+- Guideline 2.1 review recording: belltower-1.0-review-recording.mp4 (106.75 s, 720x1280, 20 fps, H.264), attached and COMPLETE.

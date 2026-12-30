@@ -51,6 +51,7 @@ Screenshot capture uses `BT_SHOT_DIR` and `BT_SHOT_TAG`, at 360x640, 360x780 and
 ## Shipping identity
 
 - App Store name: Compile Errors: The Bell Tower
+- App Apple ID: 6853932701 (version 1.0 submitted for review on 2026-12-30)
 - Bundle ID: com.lixing.compileerrorsthebelltower
 - SKU: belltower-ios-001
 - Price: USD 3.99
